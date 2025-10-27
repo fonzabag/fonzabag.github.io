@@ -1,0 +1,2610 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FONZABAG - Notre combat, C'est leur avenir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+    
+<style>
+      /* Variables CSS améliorées */
+        :root {
+            --primary-color: #1E3A8A;
+            --secondary-color: #2E8B57;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --gray-light: #D3D3D3;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset et styles de base améliorés */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Barre de progression */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            z-index: 1001;
+            transition: width 0.3s ease;
+        }
+
+        /* Header amélioré - NOUVEAU DESIGN */
+        header {
+            background-color: white;
+            color: var(--dark-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background-color: white;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            padding: 0;
+            box-shadow: none;
+            border: none;
+        }
+
+        .logo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(1.2);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            align-self: flex-end;
+            margin-top: -5px;
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-menu a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.05rem;
+            padding: 5px 0;
+            overflow: hidden;
+            color: var(--dark-color);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            transition: left 0.3s ease;
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+
+        /* Hero Section AMÉLIORÉE avec image de fond personnalisable */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 200px 0 120px;
+            margin-top: 0;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(30, 58, 138, 0.85), rgba(46, 139, 87, 0.8));
+            z-index: -2;
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23f8f9fa"/></svg>');
+            background-size: 100% 100px;
+            background-repeat: no-repeat;
+            background-position: bottom;
+            z-index: -1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px, 30px 30px;
+            animation: float 20s infinite linear;
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            line-height: 1.6;
+        }
+
+        .hero .btn {
+            animation: fadeInUp 1s ease-out 0.6s both;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Styles pour le slogan bilingue */
+        .slogan-fr, .slogan-en {
+            display: block;
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .slogan-fr {
+            background: linear-gradient(45deg, #ffffff, #e8f4f8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slogan-en {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.5rem;
+        }
+
+        .slogan-subtitle, .slogan-subtitle-en {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.5rem;
+        }
+
+        .slogan-subtitle-en {
+            font-size: 2rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Section Qui sommes-nous améliorée */
+        .about {
+            background-color: white;
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom right, var(--primary-color) 49%, transparent 50%);
+            opacity: 0.1;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .about-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(30, 58, 138, 0.2), rgba(46, 139, 87, 0.2));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .about-image:hover::after {
+            opacity: 1;
+        }
+
+        /* Galerie améliorée */
+        .gallery {
+            background-color: var(--light-color);
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid var(--gray-light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            height: 280px;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Section Réalisations améliorée */
+        .realisations {
+            background-color: white;
+        }
+
+        .realisations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .realisation-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                0 2px 4px -1px rgba(0, 0, 0, 0.06),
+                0 0 0 0 rgba(30, 58, 138, 0);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .realisation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+
+        .realisation-card:hover::before {
+            left: 100%;
+        }
+
+        .realisation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04),
+                0 0 30px 0 rgba(30, 58, 138, 0.1);
+        }
+
+        .realisation-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .realisation-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .realisation-card:hover .realisation-img img {
+            transform: scale(1.1);
+        }
+
+        .realisation-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .realisation-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .realisation-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+        }
+
+        .realisation-content p {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .realisation-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--dark-color);
+        }
+
+        /* Domaines d'intervention améliorés */
+        .domaines {
+            background: linear-gradient(135deg, var(--light-color) 0%, white 100%);
+        }
+
+        .domaines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .domaine-card {
+            text-align: center;
+            padding: 40px 25px;
+            background-color: white;
+            border-radius: 15px;
+            transition: var(--transition);
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                0 2px 4px -1px rgba(0, 0, 0, 0.06),
+                0 0 0 0 rgba(30, 58, 138, 0);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .domaine-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        .domaine-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .domaine-card:hover::after {
+            left: 100%;
+        }
+
+        .domaine-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04),
+                0 0 30px 0 rgba(30, 58, 138, 0.1);
+        }
+
+        .domaine-card i {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .domaine-card:hover i {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .domaine-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .domaine-card p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .domaine-link {
+            color: var(--primary-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .domaine-link:hover {
+            color: var(--secondary-color);
+            gap: 10px;
+        }
+
+        /* Projets d'avenir améliorés */
+        .projets {
+            background-color: white;
+        }
+
+        .projets-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .projet-item {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                0 2px 4px -1px rgba(0, 0, 0, 0.06),
+                0 0 0 0 rgba(30, 58, 138, 0);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .projet-item:hover {
+            transform: translateX(10px);
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04),
+                0 0 30px 0 rgba(30, 58, 138, 0.1);
+        }
+
+        .projet-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .projet-content {
+            flex-grow: 1;
+        }
+
+        .projet-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .projet-meta {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .projet-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Partenaires améliorés */
+        .partenaires {
+            background-color: var(--light-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partenaires::before,
+        .partenaires::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .partenaires::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--light-color), transparent);
+        }
+
+        .partenaires::after {
+            right: 0;
+            background: linear-gradient(90deg, transparent, var(--light-color));
+        }
+
+        .partenaires-slider {
+            display: flex;
+            animation: scrollPartners 30s linear infinite;
+            gap: 40px;
+            padding: 20px 0;
+        }
+
+        .partenaires-slider:hover {
+            animation-play-state: paused;
+        }
+
+        .partenaire-logo {
+            flex: 0 0 auto;
+            width: 200px;
+            height: 120px;
+            background-color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .partenaire-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .partenaire-logo img {
+            max-width: 100%;
+            max-height: 100%;
+           
+            transition: var(--transition);
+        }
+
+        .partenaire-logo:hover img {
+            filter: grayscale(0);
+        }
+
+        /* Section Contact améliorée */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+
+        .contact .section-title h2,
+        .contact .section-title p {
+            color: white;
+        }
+
+        .contact .section-title::after {
+            background: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: white;
+            padding: 0 8px;
+            font-size: 0.875rem;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .form-group.focused .form-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn--loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn--loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Footer amélioré */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            border-radius: 3px;
+        }
+
+        .footer-column p {
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .footer-links a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: var(--shadow);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Animations améliorées */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-50px); }
+        }
+
+        @keyframes scrollPartners {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-200px * 5 - 40px * 5)); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Styles pour le carrousel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(30, 58, 138, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn--prev {
+            left: 20px;
+        }
+
+        .carousel-btn--next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 30px;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+            z-index: 5;
+        }
+
+        .carousel-caption h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .carousel-caption p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive amélioré */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            .carousel-container {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+            
+            .carousel-container {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                backdrop-filter: blur(30px);
+                -webkit-backdrop-filter: blur(30px);
+                background-color: white;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 20px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                padding: 150px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .slogan-fr, .slogan-en {
+                font-size: 2.2rem;
+            }
+            
+            .slogan-subtitle, .slogan-subtitle-en {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .projet-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .partenaires::before,
+            .partenaires::after {
+                width: 50px;
+            }
+            
+            .carousel-container {
+                height: 350px;
+            }
+            
+            .carousel-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            .carousel-btn--prev {
+                left: 10px;
+            }
+            
+            .carousel-btn--next {
+                right: 10px;
+            }
+            
+            .carousel-caption {
+                padding: 20px;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 130px 0 60px;
+                min-height: 80vh;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .slogan-fr, .slogan-en {
+                font-size: 1.8rem;
+            }
+            
+            .slogan-subtitle, .slogan-subtitle-en {
+                font-size: 1.5rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .realisations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .domaines-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .partenaires::before,
+            .partenaires::after {
+                width: 30px;
+            }
+            
+            .carousel-container {
+                height: 250px;
+            }
+            
+            .carousel-indicators {
+                bottom: 10px;
+            }
+            
+            .carousel-caption {
+                padding: 15px;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1rem;
+            }
+            
+            .carousel-caption p {
+                font-size: 0.9rem;
+            }
+        }
+       
+</style>
+</head>
+<body>
+    <!-- Barre de progression -->
+    <div class="scroll-progress"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-image">
+                    <img src="./photos/logo.jpg" alt="Logo FONZABAG">
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">FONZABAG-RDC</span>
+                    <span class="logo-sub">Asbl</span>
+                </div>
+            </a>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#qui-sommes-nous">Qui sommes-nous</a></li>
+                <li><a href="#valeurs">Nos Valeurs</a></li>
+                <li><a href="#realisations">Nos réalisations</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#domaines">Domaines d'intervention</a></li>
+                <li><a href="#projets">Projets d'avenir</a></li>
+                <li><a href="#partenaires">Partenaires</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section AMÉLIORÉE avec image de fond personnalisable -->
+    <section class="hero" id="accueil">
+        <!-- REMPLACEZ LE LIEN CI-DESSOUS PAR VOTRE PROPRE IMAGE -->
+        <img src="./photos/log.jpg" alt="Background Hero" class="hero-bg-image">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    <span class="slogan-fr">Notre combat,</span>
+                    <span class="slogan-en">C'est leur avenir</span>
+                    <span class="slogan-subtitle">Our fight,</span>
+                    <span class="slogan-subtitle-en">Is their future</span>
+                </h1>
+                <p>FONDATION NZABANITA GUSTAVE - FONZABAG-RDC/ASBL<br>
+                Œuvrant pour la protection des enfants, femmes, handicapés et vieillards dans l'Est de la RDC</p>
+                <a href="#qui-sommes-nous" class="btn">Découvrir notre mission</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qui sommes-nous -->
+    <section class="section about" id="qui-sommes-nous">
+        <div class="container">
+            <div class="section-title">
+                <h2>Qui sommes-nous</h2>
+                <p>Notre histoire et notre engagement</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Notre Historique</h3>
+                    <p>Lors de son passage, le visionnaire et fondateur de la FONDATION NZABANITA GUSTAVE-RDC/A.S.B.L « FONZABAG-RDC/ASBL, Mr. Ghislain BAHATI NZABANITA a parcouru plusieurs Provinces et territoires de la République Démocratique du Congo (Nord-Kivu, Sud-Kivu et Maniema).</p>
+                    
+                    <p>Dans ces territoires (Masisi, Walikale, Lubéro, Béni et Béni Ville, Ville de Butembo, Rutshuru, Idjwi, Kalehe, Fizi), le visionnaire a eu le temps de s'imprégner des réalités des paisibles citoyens vivant dans des atrocités et d'extrêmes misères. De là, il a pris la décision dès son retour de répondre tant soit peu à ces fléaux qui rongent les populations de l'Est du pays.</p>
+
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Notre Vision</h4>
+                                <p>Remettre l'enfant, la femme, le handicapé et le vieillard dans ses droits et avantages en leur offrant sécurité, protection, bonne alimentation, accès au divertissement et la justice.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Notre Mission</h4>
+                                <p>Réduire sensiblement les problèmes liés à l'enfant, la femme, le vieillard et le handicapé pour les remettre dans leurs droits et avantages.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn">Nous contacter</a>
+                </div>
+                <div class="about-image">
+                    <img src="./photos/logo.jpg" alt="Équipe FONZABAG">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos Valeurs -->
+    <section class="section valeurs" id="valeurs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Valeurs</h2>
+                <p>Les principes qui guident nos actions</p>
+            </div>
+            <div class="valeurs-grid">
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <i class="fas fa-cross"></i>
+                    </div>
+                    <h3>Suivre les pas du Christ</h3>
+                    <p>Notre engagement s'inspire des valeurs chrétiennes de compassion et de service.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>L'enfant au cœur de nos actions</h3>
+                    <p>La protection et le bien-être des enfants sont notre priorité absolue.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Répondre aux cris des opprimés</h3>
+                    <p>Nous intervenons là où les besoins sont les plus urgents.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>La vulnérabilité au centre</h3>
+                    <p>Toutes nos préoccupations sont orientées vers les plus vulnérables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos réalisations -->
+    <section class="section realisations" id="realisations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos réalisations</h2>
+                <p>Nos actions concrètes sur le terrain</p>
+            </div>
+            <div class="realisations-grid" id="realisations-container">
+                <!-- Les réalisations seront chargées dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+  <!-- Galerie Section avec Carrousel SEULEMENT -->
+<section class="section gallery" id="galerie">
+    <div class="container">
+        <div class="section-title">
+            <h2>Galerie</h2>
+            <p>Découvrez nos actions sur le terrain en images</p>
+        </div>
+        
+        <!-- Carrousel Principal SEULEMENT -->
+        <div class="carousel-container">
+            <div class="carousel-track" id="carousel-track">
+                <!-- Les images du carrousel seront ajoutées ici dynamiquement -->
+            </div>
+            
+            <!-- Contrôles du carrousel -->
+            <button class="carousel-btn carousel-btn--prev" id="carousel-prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn carousel-btn--next" id="carousel-next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <!-- Indicateurs -->
+            <div class="carousel-indicators" id="carousel-indicators">
+                <!-- Les indicateurs seront ajoutés dynamiquement -->
+            </div>
+            
+            <!-- Overlay avec informations -->
+            <div class="carousel-caption" id="carousel-caption">
+                <h3 id="carousel-title">Titre de l'image</h3>
+                <p id="carousel-description">Description de l'image</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Domaines d'intervention -->
+    <section class="section domaines" id="domaines">
+        <div class="container">
+            <div class="section-title">
+                <h2>Domaines d'intervention</h2>
+                <p>Les secteurs dans lesquels nous agissons</p>
+            </div>
+            <div class="domaines-grid" id="domaines-container">
+                <!-- Les domaines seront chargés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets d'avenir -->
+    <section class="section projets" id="projets">
+        <div class="container">
+            <div class="section-title">
+                <h2>Projets d'avenir</h2>
+                <p>Nos ambitions pour les années à venir</p>
+            </div>
+            <div class="projets-list" id="projets-container">
+                <!-- Les projets seront chargés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos partenaires -->
+    <section class="section partenaires" id="partenaires">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos partenaires d'exécution</h2>
+                <p>Ils nous font confiance et nous accompagnent dans nos projets</p>
+            </div>
+            <div class="partenaires-slider" id="partenaires-container">
+                <!-- Les partenaires seront chargés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+<section class="section contact" id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contactez-nous</h2>
+            <p>N'hésitez pas à nous contacter pour toute information</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <!-- Vos informations de contact -->
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Votre nom" required>
+                        <label class="form-label" for="name">Votre nom</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Votre email" required>
+                        <label class="form-label" for="email">Votre email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="sujet" name="sujet" placeholder="Sujet" required>
+                        <label class="form-label" for="sujet">Sujet</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" id="message" name="message" placeholder="Votre message" required></textarea>
+                        <label class="form-label" for="message">Votre message</label>
+                    </div>
+                    <button type="submit" class="btn" id="submitBtn">
+                        <span class="btn-text">Envoyer le message</span>
+                    </button>
+                </form>
+                <div id="formMessage" style="display: none; margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formMessage = document.getElementById('formMessage');
+
+    // Gestion des labels flottants
+    const formGroups = document.querySelectorAll('.form-group');
+    formGroups.forEach(group => {
+        const input = group.querySelector('.form-control');
+        input.addEventListener('focus', () => group.classList.add('focused'));
+        input.addEventListener('blur', () => {
+            if (input.value === '') group.classList.remove('focused');
+        });
+    });
+
+    // Soumission du formulaire
+    if (contactForm) {
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            submitBtn.classList.add('btn--loading');
+            submitBtn.disabled = true;
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                sujet: document.getElementById('sujet').value,
+                message: document.getElementById('message').value
+            };
+            
+            try {
+                // ESSAYER différents templates courants
+                const templates = ['template_contact', 'template_default', 'template1', 'template_1'];
+                
+                let success = false;
+                for (const template of templates) {
+                    try {
+                        await emailjs.send(
+                            'service_59zxucn',
+                            template,
+                            {
+                                from_name: formData.name,
+                                from_email: formData.email,
+                                subject: formData.sujet,
+                                message: formData.message,
+                                to_email: 'lbibuya@gmail.com'
+                            }
+                        );
+                        success = true;
+                        break; // Sortir de la boucle si ça marche
+                    } catch (templateError) {
+                        console.log(`Template ${template} a échoué, essaye le suivant...`);
+                    }
+                }
+                
+                if (success) {
+                    showMessage('✅ Message envoyé avec succès à lbibuya@gmail.com !', 'success');
+                    contactForm.reset();
+                    formGroups.forEach(group => group.classList.remove('focused'));
+                } else {
+                    showMessage('❌ Aucun template trouvé. Contactez-nous directement.', 'error');
+                }
+                
+            } catch (error) {
+                console.error('Erreur générale:', error);
+                showMessage('❌ Erreur d\'envoi. Contactez lbibuya@gmail.com directement.', 'error');
+            } finally {
+                submitBtn.classList.remove('btn--loading');
+                submitBtn.disabled = false;
+            }
+        });
+    }
+
+    function showMessage(text, type) {
+        formMessage.textContent = text;
+        formMessage.style.display = 'block';
+        formMessage.style.background = type === 'success' ? '#d4edda' : '#f8d7da';
+        formMessage.style.color = type === 'success' ? '#155724' : '#721c24';
+        formMessage.style.border = type === 'success' ? '1px solid #c3e6cb' : '1px solid #f5c6cb';
+        
+        setTimeout(() => {
+            formMessage.style.display = 'none';
+        }, 5000);
+    }
+});
+</script>
+
+<!-- EmailJS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+    emailjs.init("U-Jg8KE_7rfLltZ7D");
+</script>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FONZABAG</h3>
+                    <p>FONDATION NZABANITA GUSTAVE - Œuvrant pour la protection des enfants, femmes, handicapés et vieillards dans l'Est de la RDC.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61582911810814"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#accueil"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#qui-sommes-nous"><i class="fas fa-chevron-right"></i> Qui sommes-nous</a></li>
+                        <li><a href="#valeurs"><i class="fas fa-chevron-right"></i> Nos Valeurs</a></li>
+                        <li><a href="#realisations"><i class="fas fa-chevron-right"></i> Nos réalisations</a></li>
+                        <li><a href="#domaines"><i class="fas fa-chevron-right"></i> Domaines d'intervention</a></li>
+                        <li><a href="#projets"><i class="fas fa-chevron-right"></i> Projets d'avenir</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Domaines d'action</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Protection de l'enfant</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Sécurité alimentaire</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Éducation des enfants vulnérables</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> WASH (Eau, Hygiène)</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Protection environnementale</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> AGR pour femmes vulnérables</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contactez-nous</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> RDC/Nord-kivu, ville de Goma</a></li>
+                        <li><a href="tel:+243820347884"><i class="fas fa-phone"></i> +243 820 347 884</a></li>
+                        <li><a href="tel:+243997142166"><i class="fas fa-phone"></i> +243 997 142 166</a></li>
+                        <li><a href="tel:+243998924715"><i class="fas fa-phone"></i> +243 998 924 715</a></li>
+                        <li><a href="mailto:fonzabagrdc@gmail.com"><i class="fas fa-envelope"></i> fonzabagrdc@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FONZABAG-RDC/ASBL. Tous droits réservés. | Organisation à but non lucratif</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <div class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    
+    <script>
+        // Base de données JSON intégrée
+        const database = {
+            "realisations": [
+                {
+                    "id": 1,
+                    "titre": "Projet SAUTI YA WA TOTO",
+                    "description": "Sensibilisation des droits et devoirs de l'enfant dans la société dans le territoire de Masisi, de Lubéron et Ville de Butembo",
+                    "annee": "2020",
+                    "image": "./photos/real4.jpg",
+                    "beneficiaires": "500+ enfants",
+                    "localisation": "Masisi, Lubéron, Butembo"
+                },
+                {
+                    "id": 2,
+                    "titre": "SAUTI YA WA TOTO - 2ème Phase",
+                    "description": "Campagne de sensibilisation TUPIGANISHE SOTE WA TOTO BARABARANI dans la Ville de Goma",
+                    "annee": "2021",
+                    "image": "./photos/ush.jpg",
+                    "beneficiaires": "300+ familles",
+                    "localisation": "Goma"
+                },
+                {
+                    "id": 3,
+                    "titre": "Campagne USHIRIKA",
+                    "description": "Sensibilisation dans les sites de déplacés de Kanyaruchinya et Paroisse saint François Xavier/Ndosho à travers espace amis d'enfants",
+                    "annee": "2022",
+                    "image": "./photos/ush1.jpg",
+                    "beneficiaires": "220 ménages",
+                    "localisation": "Kanyaruchinya, Ndosho/Goma"
+                },
+                {
+                    "id": 4,
+                    "titre": "Mission d'évaluation Kashaka",
+                    "description": "Évaluations et identifications organisées auprès des bénéficiaires dans le site de déplacés de Kashaka-Shabindu/SAM SAM à MUGUNGA",
+                    "annee": "2023",
+                    "image": "./photos/caf.jpg",
+                    "beneficiaires": "120 ménages",
+                    "localisation": "Mugunga/Goma"
+                },
+                {
+                    "id": 5,
+                    "titre": "Brigarde Verte",
+                    "description": "Partenariat avec VSK-BV pour la plantation d'arbres ornementaux dans le cadre du programme IJDDPE-BV/FONZABAG-RDC",
+                    "annee": "2023",
+                    "image": "./photos/gal7.jpg",
+                    "beneficiaires": "2020 arbres plantés",
+                    "localisation": "Kyeshero/Goma"
+                },
+                {
+                    "id": 6,
+                    "titre": "R.R.R.C/GOMA VERT",
+                    "description": "Réponse rapide au réchauffement climatique à travers des conférences dans les universités et établissements de Goma",
+                    "annee": "2024",
+                    "image": "./photos/caf1.jpg",
+                    "beneficiaires": "En cours",
+                    "localisation": "Goma"
+                }
+            ],
+            "domaines": [
+                {
+                    "nom": "Sécurité alimentaire",
+                    "icone": "fas fa-utensils",
+                    "description": "Lutte contre la faim et amélioration de la nutrition des populations vulnérables"
+                },
+                {
+                    "nom": "Protection",
+                    "icone": "fas fa-shield-alt",
+                    "description": "Protection de l'enfant, de la femme et du vieillard contre toutes formes de violence"
+                },
+                {
+                    "nom": "Éducation",
+                    "icone": "fas fa-graduation-cap",
+                    "description": "Éducation des enfants vulnérables et accès à la scolarisation"
+                },
+                {
+                    "nom": "Espace Ami d'Enfant",
+                    "icone": "fas fa-child",
+                    "description": "Encadrement des enfants à travers des espaces sécurisés et éducatifs"
+                },
+                {
+                    "nom": "WASH",
+                    "icone": "fas fa-tint",
+                    "description": "Eau, Hygiène et Assainissement à travers les réaménagements des points d'eau"
+                },
+                {
+                    "nom": "AGR Femmes",
+                    "icone": "fas fa-female",
+                    "description": "Formation sur les activités génératrices de revenus aux femmes vulnérables"
+                },
+                {
+                    "nom": "Environnement",
+                    "icone": "fas fa-tree",
+                    "description": "Protection de l'environnement et lutte contre le réchauffement climatique"
+                },
+                {
+                    "nom": "VSBG",
+                    "icone": "fas fa-ban",
+                    "description": "Lutte contre les violences sexuelles basées sur le genre"
+                },
+                {
+                    "nom": "Agriculture durable",
+                    "icone": "fas fa-tractor",
+                    "description": "Agriculture et élevage orientés vers un développement durable"
+                }
+            ],
+            "projets": [
+                {
+                    "nom": "Extension des Espaces Amis d'Enfants",
+                    "description": "Création de nouveaux espaces sécurisés pour les enfants dans les zones de déplacés",
+                    "icone": "fas fa-home",
+                    "date": "2025-2026",
+                    "localisation": "Nord-Kivu"
+                },
+                {
+                    "nom": "Programme d'Autonomisation des Femmes",
+                    "description": "Formation intensive en AGR et accompagnement à la création de micro-entreprises",
+                    "icone": "fas fa-hands-helping",
+                    "date": "2025",
+                    "localisation": "Goma et environs"
+                },
+                {
+                    "nom": "Campagne Santé Maternelle",
+                    "description": "Amélioration de l'accès aux soins de santé maternelle et infantile",
+                    "icone": "fas fa-baby",
+                    "date": "2025-2027",
+                    "localisation": "Territoires du Nord-Kivu"
+                },
+                {
+                    "nom": "Projet Écoles Vertes",
+                    "description": "Sensibilisation environnementale et création de jardins scolaires",
+                    "icone": "fas fa-seedling",
+                    "date": "2026",
+                    "localisation": "Province du Nord-Kivu"
+                }
+            ],
+            "partenaires": [
+                {
+                    "nom": "VSK-BV",
+                    "logo": "./photos/part3.png",
+                    "type": "Partenaire technique"
+                },
+                {
+                    "nom": "IJDDPE-BV",
+                    "logo": "./photos/part2.png",
+                    "type": "Partenaire programme"
+                },
+                {
+                    "nom": "VSK-BV",
+                    "logo": "./photos/part4.jpg",
+                    "type": "Partenaire technique"
+                },
+                {
+                    "nom": "IJDDPE-BV",
+                    "logo": "./photos/part6.jpg",
+                    "type": "Partenaire programme"
+                },
+                     {
+                    "nom": "VSK-BV",
+                    "logo": "./photos/part1.jpg",
+                    "type": "Partenaire technique"
+                },
+                {
+                    "nom": "IJDDPE-BV",
+                    "logo": "./photos/part5.png",
+                    "type": "Partenaire programme"
+                }
+            ],
+            "galerie": [
+    {
+        "type": "photo",
+        "categorie": "terrain",
+        "src": "./photos/gal4.jpg",
+        "titre": "Sensibilisation dans les camps de déplacés",
+        "description": "Session de sensibilisation sur les droits de l'enfant",
+        "date": "2024"
+    },
+    {
+        "type": "photo", 
+        "categorie": "terrain",
+        "src": "./photos/real2.jpg",
+        "titre": "Distribution de kits alimentaires",
+        "description": "Distribution aux familles vulnérables de Kanyaruchinya",
+        "date": "2024"
+    },
+    {
+        "type": "photo",
+        "categorie": "terrain", 
+        "src": "./photos/gal7.jpg",
+        "titre": "Plantation d'arbres avec la Brigade Verte",
+        "description": "Activité environnementale dans le quartier Kyeshero",
+        "date": "2023"
+    },
+    {
+        "type": "video",
+        "categorie": "sensibilisation",
+        "src": "./photos/vid.mp4",
+        "titre": "Campagne de sensibilisation USHIRIKA",
+        "description": "Vidéo de nos activités dans les sites de déplacés",
+        "date": "2023"
+    },
+    // AJOUTEZ ICI TOUTES VOS 50+ PHOTOS
+    // Exemple de structure pour chaque photo supplémentaire :
+    {
+        "type": "photo",
+        "categorie": "terrain",
+        "src": "./photos/gal4.jpg",
+        "titre": "Formation des femmes en AGR",
+        "description": "Atelier d'autonomisation des femmes vulnérables",
+        "date": "2024"
+    },
+    {
+        "type": "photo",
+        "categorie": "terrain",
+        "src": "./photos/real5.jpg", 
+        "titre": "Visite d'évaluation à Mugunga",
+        "description": "Mission d'identification des bénéficiaires",
+        "date": "2023"
+    },
+    // Continuez à ajouter autant de photos que vous voulez...
+    // Vous pouvez copier-coller cette structure et modifier les chemins, titres, etc.
+    {
+        "type": "photo",
+        "categorie": "formation",
+        "src": "./photos/real5.jpg",
+        "titre": "Atelier éducatif pour enfants",
+        "description": "Activités récréatives et éducatives",
+        "date": "2024"
+    },
+    {
+        "type": "photo",
+        "categorie": "sante",
+        "src": "./photos/gal7.jpg",
+        "titre": "Campagne de santé communautaire",
+        "description": "Consultations médicales gratuites",
+        "date": "2024"
+    }
+    // Ajoutez jusqu'à 50, 100, 200 photos selon vos besoins
+],
+
+
+
+            "zones": [
+                "Nord-Kivu", "Sud-Kivu", "Maniema",
+                "Masisi", "Walikale", "Lubéro", "Béni", "Butembo", 
+                "Rutshuru", "Idjwi", "Kalehe", "Fizi", "Goma"
+            ]
+        };
+
+      // Fonctions de chargement des données existantes
+function chargerRealisations() {
+    const container = document.getElementById('realisations-container');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    database.realisations.forEach(realisation => {
+        const card = document.createElement('div');
+        card.className = 'realisation-card';
+        card.innerHTML = `
+            <div class="realisation-img">
+                <img src="${realisation.image}" alt="${realisation.titre}" loading="lazy">
+                <div class="realisation-badge">${realisation.annee}</div>
+            </div>
+            <div class="realisation-content">
+                <h3>${realisation.titre}</h3>
+                <p>${realisation.description}</p>
+                <div class="realisation-stats">
+                    <div class="stat">
+                        <div class="stat-value">${realisation.beneficiaires}</div>
+                        <div class="stat-label">Bénéficiaires</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">${realisation.localisation}</div>
+                        <div class="stat-label">Localisation</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function chargerDomaines() {
+    const container = document.getElementById('domaines-container');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    database.domaines.forEach(domaine => {
+        const card = document.createElement('div');
+        card.className = 'domaine-card';
+        card.innerHTML = `
+            <i class="${domaine.icone}"></i>
+            <h3>${domaine.nom}</h3>
+            <p>${domaine.description}</p>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function chargerProjets() {
+    const container = document.getElementById('projets-container');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    database.projets.forEach(projet => {
+        const item = document.createElement('div');
+        item.className = 'projet-item';
+        item.innerHTML = `
+            <div class="projet-icon">
+                <i class="${projet.icone}"></i>
+            </div>
+            <div class="projet-content">
+                <h3>${projet.nom}</h3>
+                <p>${projet.description}</p>
+                <div class="projet-meta">
+                    <span><i class="far fa-calendar"></i> ${projet.date}</span>
+                    <span><i class="fas fa-map-marker-alt"></i> ${projet.localisation}</span>
+                </div>
+            </div>
+        `;
+        container.appendChild(item);
+    });
+}
+
+function chargerPartenaires() {
+    const container = document.getElementById('partenaires-container');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    const partners = [...database.partenaires, ...database.partenaires, ...database.partenaires];
+    
+    partners.forEach(partenaire => {
+        const logo = document.createElement('div');
+        logo.className = 'partenaire-logo';
+        logo.innerHTML = `<img src="${partenaire.logo}" alt="${partenaire.nom}" loading="lazy">`;
+        container.appendChild(logo);
+    });
+}
+
+// Variables globales pour le carrousel
+let currentCarouselIndex = 0;
+let carouselInterval;
+let carouselItems = [];
+
+// Fonctions pour le carrousel SEULEMENT
+function initialiserCarousel() {
+    const track = document.getElementById('carousel-track');
+    const indicators = document.getElementById('carousel-indicators');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    
+    if (!track) return;
+    
+    // Utiliser TOUTES les photos de la galerie pour le carrousel
+    carouselItems = database.galerie.filter(item => item.type === 'photo');
+
+    track.innerHTML = '';
+    indicators.innerHTML = '';
+    
+    // Créer les slides avec TOUTES les photos
+    carouselItems.forEach((item, index) => {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        
+        slide.innerHTML = `
+            <img src="${item.src}" alt="${item.titre}"
+                 loading="${index < 3 ? 'eager' : 'lazy'}"
+                 data-index="${index}">
+        `;
+        
+        track.appendChild(slide);
+        
+        // Créer les indicateurs pour toutes les images
+        const indicator = document.createElement('button');
+        indicator.className = `carousel-indicator ${index === 0 ? 'active' : ''}`;
+        indicator.setAttribute('data-index', index);
+        indicator.addEventListener('click', () => allerAuSlide(index));
+        indicators.appendChild(indicator);
+    });
+    
+    // Événements des boutons
+    prevBtn.addEventListener('click', slidePrecedente);
+    nextBtn.addEventListener('click', slideSuivante);
+    
+    // Mettre à jour les informations
+    mettreAJourInfosCarousel();
+    
+    // Démarrer le défilement automatique
+    demarrerDefilementAuto();
+    
+    // Pause au survol
+    track.addEventListener('mouseenter', arreterDefilementAuto);
+    track.addEventListener('mouseleave', demarrerDefilementAuto);
+    
+    // Touch events pour mobile
+    let startX = 0;
+    let isDragging = false;
+    
+    track.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+        arreterDefilementAuto();
+    });
+    
+    track.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const currentX = e.touches[0].clientX;
+        const diff = startX - currentX;
+        
+        track.style.transform = `translateX(calc(-${currentCarouselIndex * 100}% - ${diff * 0.5}px))`;
+    });
+    
+    track.addEventListener('touchend', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        
+        const endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) {
+                slideSuivante();
+            } else {
+                slidePrecedente();
+            }
+        } else {
+            mettreAJourCarousel();
+        }
+        
+        demarrerDefilementAuto();
+    });
+    
+    prechargerImages();
+}
+
+function prechargerImages() {
+    const nextIndex = (currentCarouselIndex + 1) % carouselItems.length;
+    const prevIndex = (currentCarouselIndex - 1 + carouselItems.length) % carouselItems.length;
+    
+    [nextIndex, prevIndex].forEach(index => {
+        if (carouselItems[index]) {
+            const img = new Image();
+            img.src = carouselItems[index].src;
+        }
+    });
+}
+
+function allerAuSlide(index) {
+    currentCarouselIndex = index;
+    mettreAJourCarousel();
+}
+
+function slideSuivante() {
+    currentCarouselIndex = (currentCarouselIndex + 1) % carouselItems.length;
+    mettreAJourCarousel();
+}
+
+function slidePrecedente() {
+    currentCarouselIndex = (currentCarouselIndex - 1 + carouselItems.length) % carouselItems.length;
+    mettreAJourCarousel();
+}
+
+function mettreAJourCarousel() {
+    const track = document.getElementById('carousel-track');
+    const indicators = document.querySelectorAll('.carousel-indicator');
+    
+    if (track) {
+        track.style.transform = `translateX(-${currentCarouselIndex * 100}%)`;
+    }
+    
+    indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('active', index === currentCarouselIndex);
+    });
+    
+    mettreAJourInfosCarousel();
+    prechargerImages();
+}
+
+function mettreAJourInfosCarousel() {
+    const title = document.getElementById('carousel-title');
+    const description = document.getElementById('carousel-description');
+    
+    if (title && description && carouselItems[currentCarouselIndex]) {
+        const currentItem = carouselItems[currentCarouselIndex];
+        title.textContent = currentItem.titre;
+        description.textContent = currentItem.description;
+    }
+}
+
+function demarrerDefilementAuto() {
+    arreterDefilementAuto();
+    carouselInterval = setInterval(() => {
+        slideSuivante();
+    }, 5000);
+}
+
+function arreterDefilementAuto() {
+    if (carouselInterval) {
+        clearInterval(carouselInterval);
+    }
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    // Charger les données
+    chargerRealisations();
+    chargerDomaines();
+    chargerProjets();
+    chargerPartenaires();
+    
+    initialiserCarousel();
+    
+    // Menu mobile
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active')
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+    }
+
+    // Animation au défilement
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section').forEach(section => {
+        observer.observe(section);
+    });
+
+    // Back to top
+    const backToTopButton = document.querySelector('.back-to-top');
+    if (backToTopButton) {
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('active');
+            } else {
+                backToTopButton.classList.remove('active');
+            }
+        });
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // Barre de progression
+    const scrollProgress = document.querySelector('.scroll-progress');
+    if (scrollProgress) {
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = progress + '%';
+        });
+    }
+
+    // Header sticky
+    const header = document.querySelector('header');
+    if (header) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    }
+
+    // CSS pour la section valeurs
+    const style = document.createElement('style');
+    style.textContent = `
+        .valeurs {
+            background: linear-gradient(135deg, var(--light-color) 0%, white 100%);
+        }
+        .valeurs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .valeur-card {
+            text-align: center;
+            padding: 40px 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .valeur-card:hover {
+            transform: translateY(-10px);
+        }
+        .valeur-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+        }
+        .valeur-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+    `;
+    document.head.appendChild(style);
+});
+
+    </script>
+</body>
+</html>
